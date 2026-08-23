@@ -12,6 +12,7 @@ import {
   RefreshCw,
   X,
   ArrowRight,
+  Navigation,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -156,6 +157,17 @@ function Dashboard() {
     [bins],
   );
 
+  const nextAction = useMemo(() => {
+    const needsCollection = bins.filter((b) => statusOf(b.fill) !== "Normal");
+    if (needsCollection.length === 0) return null;
+    const rank = { HIGH: 3, MEDIUM: 2, LOW: 1 };
+    return [...needsCollection].sort((a, b) => {
+      const diff = rank[priorityOf(b)] - rank[priorityOf(a)];
+      if (diff !== 0) return diff;
+      return b.fill - a.fill;
+    })[0];
+  }, [bins]);
+
   const critical = priority[0];
   const selectedBin = bins.find((b) => b.id === selected) ?? null;
 
@@ -254,6 +266,29 @@ function Dashboard() {
             tone="alert"
           />
         </section>
+
+        {/* Recommended next action */}
+        {nextAction && (
+          <section className="mt-6">
+            <div className="flex items-center gap-4 rounded-2xl border border-alert/30 bg-alert-soft px-5 py-4 shadow-sm">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-alert/15 text-alert">
+                <Navigation className="size-5" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-bold uppercase tracking-wide text-alert">
+                  Recommended next action
+                </p>
+                <p className="truncate text-base font-bold text-foreground">
+                  Next collection: {nextAction.id} — {nextAction.location}
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  {nextAction.fill}% full · {formatEta(nextAction.minutesToFull)} to full · {priorityOf(nextAction)} priority
+                </p>
+              </div>
+              <ArrowRight className="size-5 shrink-0 text-alert" />
+            </div>
+          </section>
+        )}
 
         {/* Campus overview */}
         <section className="mt-8">
@@ -366,9 +401,7 @@ function Dashboard() {
             <SectionTitle icon={<TrendingUp className="size-4" />} title="Smart Fill Prediction" />
             <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
               <p className="text-sm text-muted-foreground">
-                Estimates combine simulated current fill level, historical usage pattern and crowd
-                level to approximate when a bin reaches capacity. This is a rule-based simulation for
-                the prototype.
+                Prototype prediction: Estimated time to full is calculated using simulated fill level, usage pattern and crowd activity.
               </p>
 
               {critical && (

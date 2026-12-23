@@ -1,453 +1,176 @@
 # Smart Bin Watch
 
-Smart Waste Management Dashboard – Interactive Prototype
+## Smart Campus Waste Management System
 
-Build a single-page interactive web dashboard for our college Design Thinking project.
+## Project Overview
 
-Project context
+Smart Bin Watch is a proposed smart campus waste management system designed to improve waste segregation and collection efficiency.
 
-We are developing a Smart Dustbin for our college campus.
+The project aims to address the problem of overflowing waste bins and inefficient manual monitoring by proposing a system that can help cleaning staff identify bins that require attention and prioritize waste collection.
 
-Primary users
+The project explores a smart dustbin concept and a web-based monitoring dashboard. The dashboard is the implemented part of this project and uses simulated data to demonstrate the proposed system.
 
-Students
+## Problem Statement
 
-College staff
+In a college campus, cleaning staff often need to manually inspect multiple waste bins to determine which ones are full or require collection. This can lead to inefficient collection schedules, overflowing bins, and unnecessary manual effort.
 
-Visitors
+There is a need for a system that can help staff identify bins that require immediate attention and organize collection based on their priority.
 
-Secondary users
+## Proposed Solution
 
-Cleaning/housekeeping staff
+Smart Bin Watch proposes a smart campus waste management system with two components:
 
-Administration
+### 1. Proposed Smart Dustbin
 
-Management
+The proposed physical dustbin concept includes:
 
-The physical Smart Dustbin is designed to:
+- Five-way waste segregation.
+- Automatic lid mechanism.
+- Fill-level monitoring.
+- Waste compaction mechanism.
+- IoT connectivity for remote monitoring.
 
-Open its lid automatically using a motion sensor
+**Note:** The physical dustbin and hardware components were proposed as part of the concept but were not implemented or constructed.
 
-Detect when it is becoming full/full
+### 2. Web-Based Waste Management Dashboard
 
-Compress waste
+The implemented component is a web-based dashboard designed primarily for cleaning and housekeeping staff.
 
-Provide connectivity for monitoring
+It demonstrates how bin information could be displayed to help staff:
 
-Improve hygiene and convenience
+- Monitor the status of different bins.
+- Identify bins that are nearly full.
+- View estimated time until a bin becomes full.
+- Prioritize waste collection.
+- View individual bin details.
 
-Support better waste management on campus
+## Dashboard Features
 
-The dashboard is specifically designed for cleaning/housekeeping staff.
+- **Summary Cards:** Displays the total number of bins, normal bins, bins filling soon, and bins requiring immediate attention.
+- **Campus Bin Overview:** Provides a visual representation of different bin locations across the campus.
+- **Live Bin Monitoring Interface:** Displays bin fill levels, usage indicators, estimated time to full, and collection priority using simulated data.
+- **Smart Fill Prediction:** Demonstrates estimated bin capacity based on simulated fill levels, usage patterns, and crowd activity.
+- **Priority Collection:** Organizes bins according to their collection urgency.
+- **Interactive Filters:** Allows users to filter bins based on their current status.
+- **Bin Details:** Displays detailed information about individual bins.
+- **Mark as Collected:** Simulates waste collection by resetting a bin's fill level and updating its status.
+- **Simulate Sensor Update:** Generates sample updates to demonstrate how the dashboard responds to changing bin conditions.
 
-The problem we are addressing is that cleaning staff may have to manually check multiple dustbins to determine which ones need attention. The proposed dashboard should help them monitor bin status, identify bins that are nearly full, and prioritize collection.
+## System Workflow
 
-This is a prototype for a college Design Thinking project, not a production system. Use realistic simulated/sample data. Do not claim that the dashboard is connected to real sensors or real-time campus data.
+The proposed system follows this workflow:
 
-Main goal
+1. Monitor bin fill levels and usage.
+2. Estimate how soon each bin may become full.
+3. Assign a status based on the estimated condition.
+4. Identify bins that require immediate attention.
+5. Prioritize waste collection for cleaning staff.
 
-Create a dashboard that answers one question immediately:
+The dashboard demonstrates this workflow using simulated data.
 
-"Which bins need my attention now, and which bins are likely to need attention soon?"
+## Technologies Used
 
-The dashboard should demonstrate how smart waste monitoring could help cleaning staff save time and improve collection efficiency.
+### Frontend
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Vite
+- TanStack Start
 
-Page structure
+### UI and Visualization Libraries
+- Radix UI
+- Lucide React
+- Recharts
+- React Hook Form
+- Zod
 
-Create ONE polished dashboard page.
+### Development Tools
+- npm
+- ESLint
+- Prettier
+- Git
+- GitHub
 
-1. Header
+## Prototype Scope and Limitations
 
-At the top:
+This project is a college Design Thinking prototype.
 
-Smart Waste Management Dashboard
+- Only the web-based dashboard was developed.
+- The physical smart dustbin was proposed but not constructed.
+- No sensors, ESP32, motors, or other hardware components were implemented.
+- The dashboard uses simulated/sample data instead of live sensor readings.
+- Fill predictions are illustrative and are not generated by a trained AI model.
+- No actual IoT integration or live campus data connection is available.
+- The dashboard does not have a production backend or real-time database.
 
-Subtitle:
+The prototype demonstrates how a smart waste management dashboard could support more efficient campus waste collection.
 
-Campus Smart Bin Monitoring & Collection Prioritization
+## Getting Started
 
-On the right side show:
+### Prerequisites
 
-"Last updated: Just now"
+Make sure you have the following installed:
 
-A small green indicator with "System Online"
+- Node.js
+- npm
+- Git
 
-Do not add login/authentication.
+### Installation
 
-2. Summary cards
+Clone the repository:
 
-Create four prominent summary cards:
+```bash
+git clone <repository-url>
+```
 
-Total Smart Bins
+Navigate to the project directory:
 
-12
+```bash
+cd <project-folder>
+```
 
-Subtitle:
-"Across campus"
+Install the dependencies:
 
-Normal
+```bash
+npm install
+```
 
-7
+Start the development server:
 
-Green status indicator.
-
-Subtitle:
-"Operating normally"
-
-Filling Soon
-
-3
-
-Yellow/amber status indicator.
-
-Subtitle:
-"Requires monitoring"
-
-Action Required
-
-2
-
-Red status indicator.
-
-Subtitle:
-"Collection needed"
-
-These numbers should update automatically if the user changes the simulated bin data.
-
-3. Campus Bin Overview
-
-Create a main section titled:
-
-Campus Bin Overview
-
-Show a simple visual representation of campus locations with smart bins.
-
-Use these sample locations:
-
-Library – Bin 01
-
-Block A – Bin 02
-
-Canteen – Bin 03
-
-Food Court – Bin 04
-
-Auditorium – Bin 05
-
-Block B – Bin 06
-
-Seminar Hall – Bin 07
-
-Cafeteria – Bin 08
-
-Sports Complex – Bin 09
-
-Main Entrance – Bin 10
-
-Block C – Bin 11
-
-Student Lounge – Bin 12
-
-Each bin should have a status:
-
-Green = Normal
-
-Yellow/amber = Filling Soon
-
-Red = Action Required
-
-A simple stylized campus layout/map is enough. It does NOT need to be a real geographical map.
-
-Make each bin marker/card clickable.
-
-4. Bin monitoring table/cards
-
-Create a section titled:
-
-Live Bin Monitoring
-
-Display all 12 bins in a clean table or responsive cards.
-
-Each bin should show:
-
-Bin ID
-
-Location
-
-Current fill level
-
-Crowd level
-
-Usage level
-
-Predicted time to full
-
-Status
-
-Collection priority
-
-Example data:
-
-BinLocationFillCrowdUsagePredicted FullStatusBin 01Library42%LowLow5 hrsNormalBin 02Block A55%MediumMedium3 hrsNormalBin 03Canteen78%HighHigh1 hrFilling SoonBin 04Food Court92%HighHigh20 minAction RequiredBin 05Auditorium48%LowLow4 hrsNormalBin 06Block B63%MediumMedium2 hrsNormalBin 07Seminar Hall81%MediumHigh50 minFilling SoonBin 08Cafeteria87%HighHigh35 minFilling SoonBin 09Sports Complex38%LowLow6 hrsNormalBin 10Main Entrance52%MediumMedium3 hrsNormalBin 11Block C74%MediumMedium1.5 hrsFilling SoonBin 12Student Lounge96%HighHigh10 minAction Required
-
-Use realistic visual progress bars for fill levels.
-
-5. Smart prediction section
-
-Add a section titled:
-
-Smart Fill Prediction
-
-Explain briefly:
-
-Prediction is based on simulated current fill level, historical usage pattern, and crowd level.
-
-Do NOT describe this as a real AI model or real sensor data.
-
-Show a simple visual/chart demonstrating that the system estimates when a bin is likely to become full.
-
-For example:
-
-Bin 04 – Food Court
-
-Current fill:
-92%
-
-Crowd:
-High
-
-Usage:
-High
-
-Estimated time to full:
-~20 minutes
-
-Collection priority:
-HIGH
-
-Use a visually prominent warning card.
-
-6. Priority Collection section
-
-Create a prominent section titled:
-
-Priority Collection
-
-Show the bins that require attention first.
-
-Order them by urgency:
-
-1. Bin 12 – Student Lounge
-
-96% full
-Estimated full: ~10 min
-Priority: HIGH
-
-2. Bin 04 – Food Court
-
-92% full
-Estimated full: ~20 min
-Priority: HIGH
-
-3. Bin 08 – Cafeteria
-
-87% full
-Estimated full: ~35 min
-Priority: MEDIUM
-
-4. Bin 03 – Canteen
-
-78% full
-Estimated full: ~1 hr
-Priority: MEDIUM
-
-The purpose of this section is to help cleaning staff decide which bin to collect first.
-
-7. Filters
-
-Add interactive filters above the bin monitoring section:
-
-All | Normal | Filling Soon | Action Required
-
-When a filter is clicked, the displayed bins should update accordingly.
-
-The summary counts should remain consistent with the underlying sample data.
-
-8. Bin detail interaction
-
-When the user clicks any bin, open a modal or expandable detail panel.
-
-For example:
-
-Bin 04 – Food Court
-
-Current fill: 92%
-
-Crowd level: High
-
-Usage level: High
-
-Predicted full: ~20 min
-
-Status: Action Required
-
-Collection priority: HIGH
-
-Also show:
-
-Why is this bin high priority?
-
-"High current fill level combined with high usage and crowd activity indicates that the bin is likely to reach capacity soon."
-
-Add a button:
-
-Mark as Collected
-
-When clicked:
-
-Reset the bin fill level to a low value such as 10%
-
-Change its status to Normal
-
-Update the predicted time to full
-
-Update the summary counts
-
-Remove it from Priority Collection
-
-This is a prototype simulation, so no backend is required.
-
-9. Simulate Update feature
-
-Add a small button near the top:
-
-Simulate Sensor Update
-
-When clicked, simulate a new set of sensor readings.
-
-For example:
-
-Increase the fill level of one or two bins
-
-Update their status
-
-Update predicted time to full
-
-Update summary cards
-
-Update the priority collection list
-
-Update "Last updated"
-
-This will allow us to demonstrate the concept during our Design Thinking presentation.
-
-Do not use actual IoT hardware or external APIs.
-
-10. Design requirements
-
-Make the interface:
-
-Modern
-
-Clean
-
-Professional
-
-Easy to understand
-
-Suitable for a college Smart Campus project
-
-Responsive on laptop/desktop
-
-Not overly futuristic
-
-Not cluttered
-
-Use a light dashboard interface with:
-
-White/light cards
-
-Dark readable text
-
-Green for Normal
-
-Amber/yellow for Filling Soon
-
-Red for Action Required
-
-Subtle borders and shadows
-
-Rounded cards
-
-Clear typography
-
-The red/yellow/green status system should be immediately understandable.
-
-Use icons where appropriate, but do not overload the interface with decorative elements.
-
-Important prototype constraints
-
-This is a Design Thinking prototype, not a production application.
-
-Do NOT add:
-
-Authentication
-
-Login pages
-
-Payment systems
-
-Real IoT integrations
-
-Real GPS
-
-Complex backend
-
-Real-time databases
-
-External APIs
-
-Complicated machine learning
-
-Use local/sample data and client-side state to demonstrate the concept.
-
-The dashboard should feel like a realistic prototype of what the final system could become.
-
-Core concept to communicate
-
-The dashboard should visually communicate this flow:
-
-Smart Dustbin Sensors
-↓
-Current Fill Level + Usage Pattern + Crowd Level
-↓
-Smart Fill Prediction
-↓
-Bin Status
-↓
-Collection Priority
-↓
-Cleaning Staff Know Where to Go First
-
-The final result should be a polished, interactive single-page Smart Waste Management Dashboard that we can demonstrate during our Design Thinking project presentation.
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/33ce75a4-86f0-4711-bb1c-56a9ec46b522).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+```bash
 npm run dev
 ```
+
+Open the local URL displayed in the terminal to view the dashboard.
+
+## Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Builds the project for production |
+| `npm run build:dev` | Creates a development build |
+| `npm run preview` | Previews the production build |
+| `npm run lint` | Runs ESLint |
+| `npm run format` | Formats the project using Prettier |
+
+## Future Enhancements
+
+- Constructing and integrating the physical smart dustbin.
+- Connecting fill-level sensors to the dashboard through ESP32.
+- Implementing real-time bin monitoring.
+- Developing more accurate fill-level prediction.
+- Integrating a database to store historical bin data.
+- Adding campus maps and improved collection route planning.
+
+## Project Objective
+
+The objective of Smart Bin Watch is to explore how technology can improve campus waste management by making bin monitoring and collection prioritization more efficient.
+
+The current prototype focuses on demonstrating the dashboard interface and its potential role in supporting cleaning staff.
+
+---
+
+**Project Name:** Smart Bin Watch  
+**Project Type:** College Design Thinking Project  
+**Implementation:** Web-Based Dashboard Prototype
